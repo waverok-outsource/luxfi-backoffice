@@ -29,6 +29,8 @@ const route = {
       `/asset-management/${encodeURIComponent(assetClassId)}`,
     assetCategory: (assetClassId: string, categoryId: string) =>
       `/asset-management/${encodeURIComponent(assetClassId)}/categories/${encodeURIComponent(categoryId)}`,
+    cryptoAssets: "/asset-management/crypto",
+    cryptoAsset: (assetId: string) => `/asset-management/crypto/${encodeURIComponent(assetId)}`,
     assetLoans: "/asset-loans",
     smartContracts: "/smart-contracts",
     riskManagement: "/risk-management",
