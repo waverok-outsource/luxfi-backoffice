@@ -76,6 +76,13 @@ const keyFactory = {
     },
   },
 
+  cryptoAssets: {
+    all: ["crypto-assets"],
+    lists: ["crypto-assets", "list"],
+    list: (query: string) => ["crypto-assets", "list", query],
+    details: (assetId: string) => ["crypto-assets", "detail", assetId],
+  },
+
   assetManagement: {
     all: ["asset-management"],
     classes: {
