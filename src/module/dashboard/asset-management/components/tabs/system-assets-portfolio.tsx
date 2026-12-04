@@ -11,6 +11,11 @@ import type { AssetClassType } from "@/types/asset-management.type";
 import convertObjectToQuery from "@/util/convertObjectToQuery";
 import route from "@/util/route";
 
+// The Crypto class has its own management screen instead of the generic asset list.
+function isCryptoAssetClass(assetClass: AssetClassType) {
+  return assetClass.name.trim().toLowerCase() === "crypto";
+}
+
 type SystemAssetsPortfolioQuery = {
   q?: string;
   type?: string;
@@ -59,7 +64,11 @@ export function SystemAssetsPortfolio() {
               assetClass={assetClass}
               onEdit={() => setEditingAssetClass(assetClass)}
               onViewAssets={() =>
-                router.push(`${route.dashboard.assetManagement}/${assetClass.assetClassId}`)
+                router.push(
+                  isCryptoAssetClass(assetClass)
+                    ? route.dashboard.cryptoAssets
+                    : `${route.dashboard.assetManagement}/${assetClass.assetClassId}`,
+                )
               }
             />
           ))}
